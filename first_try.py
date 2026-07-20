@@ -5,6 +5,7 @@ class Field:
     def __init__(self, value):
         self.value = value
 
+
     def __str__(self):
         return str(self.value)
 
@@ -31,26 +32,29 @@ class Record:
     def add_phone(self, phone_number : str):
         self.phones.append(Phone(phone_number))
 
+
     def remove_phone(self, phone_number : str):
-        for i_phone in self.phones:
-             if i_phone.value == phone_number:
-                  self.phones.remove(i_phone)
-                  return
-        raise ValueError("Phone not found")
+        try:
+            self.phones.remove(self.find_phone(phone_number))
+        except ValueError:
+             print(f"Phone \"{phone_number}\" not found")
 
 
     def edit_phone(self, phone_number_old : str, phone_number_new : str):
-        for i_phone in self.phones:
-             if i_phone.value == phone_number_old:
-                  self.phones.remove(i_phone)
-                  self.phones.append(Phone(phone_number_new))
-                  return
-        raise ValueError("Old number not found")
+        
+        find_phone_result = self.find_phone(phone_number_old)
+
+        if find_phone_result is not None:
+            self.remove_phone(find_phone_result)
+            self.add_phone(phone_number_new)
+        else:
+            raise ValueError("Old number not found")
+
 
     def find_phone(self, phone_number : str):
         for i_phone in self.phones:
              if i_phone.value == phone_number:
-                  return i_phone
+                  return i_phone            # Phone object
         return None
           
 
@@ -58,17 +62,26 @@ class Record:
     def __str__(self):
         return f"Contact name: {self.name.value}, phones: {'; '.join(p.value for p in self.phones)}"
 
+
 class AddressBook(UserDict):
+
+
     def add_record(self, record : Record):
            self.data[record.name.value] = record
+
+
     def find(self, name):
         for key, record in self.data.items():
              if key == name:
                 return record
         return None
+    
+
     def delete(self, name):
         if name in self.data:
             del self.data[name]
+
+
     def __str__(self):
         if not self.data:
             return "Address book is empty."
