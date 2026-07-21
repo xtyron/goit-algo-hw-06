@@ -34,10 +34,9 @@ class Record:
 
 
     def remove_phone(self, phone_number : str):
-        try:
-            self.phones.remove(self.find_phone(phone_number))
-        except ValueError:
-             print(f"Phone \"{phone_number}\" not found")
+        phone = self.phones.remove(self.find_phone(phone_number))
+        if phone is not None:
+             self.phones.remove(phone)
 
 
     def edit_phone(self, phone_number_old : str, phone_number_new : str):
@@ -45,7 +44,7 @@ class Record:
         find_phone_result = self.find_phone(phone_number_old)
 
         if find_phone_result is not None:
-            self.remove_phone(find_phone_result)
+            self.remove_phone(find_phone_result.value)
             self.add_phone(phone_number_new)
         else:
             raise ValueError("Old number not found")
@@ -71,10 +70,7 @@ class AddressBook(UserDict):
 
 
     def find(self, name):
-        for key, record in self.data.items():
-             if key == name:
-                return record
-        return None
+        return self.data.get(name)
     
 
     def delete(self, name):
