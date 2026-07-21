@@ -34,7 +34,7 @@ class Record:
 
 
     def remove_phone(self, phone_number : str):
-        phone = self.phones.remove(self.find_phone(phone_number))
+        phone = self.find_phone(phone_number)
         if phone is not None:
              self.phones.remove(phone)
 
@@ -44,8 +44,8 @@ class Record:
         find_phone_result = self.find_phone(phone_number_old)
 
         if find_phone_result is not None:
-            self.remove_phone(find_phone_result.value)
             self.add_phone(phone_number_new)
+            self.remove_phone(find_phone_result.value)
         else:
             raise ValueError("Old number not found")
 
